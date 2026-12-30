@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prashant Ahirwar | Full Stack Web Developer</title>
+<meta name="description" content="Portfolio of Prashant Ahirwar, a full stack web developer focused on frontend UI/UX with React and Node.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@0,50..125,400..900;1,50..125,400..900&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   1. Design tokens
+   ========================================================= */
+:root {
+  --asphalt: #15161e;
+  --pit: #1e202b;
+  --line: #33364a;
+  --white: #f5f6fa;
+  --mute: #a7abc0;
+  --red: #ff1e2d;
+  --purple: #b45cff;
+  --green: #27d17c;
+  --yellow: #ffd21f;
+
+  --display: 'Saira', 'Arial Narrow', sans-serif;
+  --body: 'Titillium Web', system-ui, sans-serif;
+}
+
+/* =========================================================
+   2. Base styles and reusable elements
+   ========================================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+body {
+  background: var(--asphalt);
+  color: var(--white);
+  font: 400 17px/1.6 var(--body);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  line-height: 0.95;
+  font-style: italic;
+  font-weight: 900;
+}
+
+h2 {
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  font-stretch: 110%;
+  margin-bottom: 12px;
+}
+
+h3 {
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.wrap {
+  width: min(1120px, 100% - 40px);
+  margin-inline: auto;
+}
+
+section {
+  padding: 96px 0;
+  position: relative;
+}
+
+.lead {
+  color: var(--mute);
+  max-width: 60ch;
+  margin-bottom: 40px;
+}
+
+.kerb {
+  height: 10px;
+  background: repeating-linear-gradient(
+    115deg,
+    var(--red) 0 28px,
+    var(--white) 28px 56px
+  );
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border: 2px solid var(--white);
+  background: none;
+  color: var(--white);
+  font: 800 italic 1rem var(--display);
+  text-decoration: none;
+  cursor: pointer;
+  transform: skewX(-10deg);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.btn > span {
+  transform: skewX(10deg);
+}
+
+.btn:hover {
+  background: var(--white);
+  color: var(--asphalt);
+}
+
+.btn.red {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.btn.red:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--asphalt);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* =========================================================
+   3. Start-lights intro
+   ========================================================= */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--asphalt);
+  display: none;
+  place-content: center;
+  justify-items: center;
+  gap: 32px;
+  transition: opacity 0.4s;
+}
+
+#intro.on {
+  display: grid;
+}
+
+#intro.out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gantry {
+  display: flex;
+  gap: clamp(8px, 2vw, 18px);
+  background: #000;
+  padding: 18px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+}
+
+.pod {
+  display: grid;
+  gap: 10px;
+}
+
+.lamp {
+  width: clamp(34px, 8vw, 56px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #2a1114;
+  transition:
+    background 0.1s,
+    box-shadow 0.1s;
+}
+
+.lamp.lit {
+  background: var(--red);
+  box-shadow: 0 0 28px var(--red);
+}
+
+/* =========================================================
+   4. Header and navigation
+   ========================================================= */
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  background: rgba(21, 22, 30, 0.94);
+  border-bottom: 1px solid var(--line);
+}
+
+header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 900 italic 1.35rem var(--display);
+  text-decoration: none;
+}
+
+.logo b {
+  background: var(--red);
+  padding: 0 10px;
+  transform: skewX(-10deg);
+}
+
+nav {
+  display: flex;
+  gap: 4px;
+}
+
+nav a {
+  padding: 8px 14px;
+  border-bottom: 3px solid transparent;
+  color: var(--mute);
+  font: 700 0.95rem var(--display);
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--white);
+}
+
+nav a[aria-current="true"] {
+  color: var(--white);
+  border-color: var(--red);
+}
+
+#progress {
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 3px;
+  background: var(--purple);
+}
+
+/* =========================================================
+   5. Hero and circuit map
+   ========================================================= */
+#home {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 120px 0 64px;
+  overflow: hidden;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+}
+
+h1 {
+  font-size: clamp(3rem, 8.4vw, 6.6rem);
+  font-stretch: 80%;
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+h1 span {
+  display: block;
+}
+
+h1 span + span {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--white);
+}
+
+.hero .role {
+  margin: 24px 0 8px;
+  padding-left: 14px;
+  border-left: 8px solid var(--red);
+  color: var(--white);
+  font: 700 clamp(1.2rem, 2.4vw, 1.6rem) var(--display);
+  line-height: 1.2;
+}
+
+.hero p {
+  max-width: 52ch;
+  margin-bottom: 28px;
+  color: var(--mute);
+}
+
+.streaks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.hero,
+.hero > * {
+  position: relative;
+  min-width: 0;
+}
+
+.track {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.track a {
+  cursor: pointer;
+}
+
+.track a .hit {
+  transition: stroke-width 0.2s;
+}
+
+.track a:hover .hit,
+.track a:focus-visible .hit {
+  stroke-width: 18;
+}
+
+.track text {
+  fill: var(--white);
+  font: 800 italic 15px var(--display);
+}
+
+.caption {
+  color: var(--mute);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* =========================================================
+   6. Driver profile
+   ========================================================= */
+.driver {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.card {
+  position: relative;
+  padding: 24px;
+  overflow: hidden;
+  background: linear-gradient(150deg, var(--red) 0 58%, #b80f1c 58%);
+  clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 0 100%);
+  transition: transform 0.15s ease-out;
+}
+
+.card .num {
+  color: transparent;
+  font: 900 italic 11rem/1 var(--display);
+  font-stretch: 70%;
+  -webkit-text-stroke: 3px var(--white);
+}
+
+.card h3 {
+  font-size: 2.2rem;
+  text-transform: uppercase;
+}
+
+.card dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 2px solid var(--white);
+}
+
+.card dt {
+  font-weight: 700;
+}
+
+.card dd {
+  text-align: right;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 28px;
+  border-block: 2px solid var(--line);
+}
+
+.stats div {
+  padding: 18px 8px;
+}
+
+.stats strong {
+  display: block;
+  color: var(--purple);
+  font: 900 italic 3rem/1 var(--display);
+}
+
+/* =========================================================
+   7. Garage and project demos
+   ========================================================= */
+.tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  border-bottom: 3px solid var(--line);
+}
+
+.tabs button {
+  flex: 1;
+  min-width: 130px;
+  padding: 14px;
+  border: 0;
+  border-top: 5px solid var(--team);
+  background: var(--pit);
+  color: var(--mute);
+  font: 900 italic 1.25rem var(--display);
+  cursor: pointer;
+}
+
+.tabs button[aria-selected="true"] {
+  background: var(--team);
+  color: var(--asphalt);
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 40px;
+  padding: 36px;
+  background: var(--pit);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panel > * {
+  min-width: 0;
+}
+
+.panel h3 {
+  margin-bottom: 12px;
+  font-size: 2.4rem;
+}
+
+.panel ul {
+  margin: 18px 0 22px;
+  list-style: none;
+}
+
+.panel li {
+  position: relative;
+  padding: 10px 0 10px 22px;
+  border-top: 1px solid var(--line);
+}
+
+.panel li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18px;
+  width: 10px;
+  height: 10px;
+  background: var(--team);
+  transform: skewX(-20deg);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.chips span {
+  padding: 2px 12px;
+  border: 1px solid var(--line);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.screen {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 22px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #0c0d12;
+  text-align: center;
+}
+
+.screen small {
+  color: var(--mute);
+}
+
+.screen button {
+  align-self: center;
+}
+
+.link {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.wire {
+  position: relative;
+  height: 3px;
+  background: var(--line);
+}
+
+.wire i {
+  position: absolute;
+  left: 0;
+  top: -5px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--team);
+  opacity: 0;
+}
+
+.wire i.go {
+  animation: send 0.7s linear;
+}
+
+@keyframes send {
+  0% {
+    left: 0;
+    opacity: 1;
+  }
+  99% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 13px);
+    opacity: 0;
+  }
+}
+
+.toast {
+  min-height: 48px;
+  padding: 10px;
+  border-left: 4px solid var(--team);
+  background: var(--pit);
+  text-align: left;
+}
+
+input[type='range'] {
+  width: 100%;
+  accent-color: var(--yellow);
+}
+
+.meter {
+  height: 22px;
+  background: var(--line);
+}
+
+.meter i {
+  display: block;
+  height: 100%;
+  transition:
+    width 0.2s,
+    background 0.2s;
+}
+
+#log {
+  min-height: 100px;
+  margin: 0;
+  list-style: none;
+  font: 600 0.95rem var(--body);
+  text-align: left;
+}
+
+#log li {
+  padding: 3px 0;
+  border: 0;
+}
+
+#log li::before {
+  display: none;
+}
+
+/* =========================================================
+   8. Skills / car setup
+   ========================================================= */
+.setup {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2px;
+  border: 2px solid var(--line);
+  background: var(--line);
+}
+
+.group {
+  grid-column: span 4;
+  padding: 24px;
+  background: var(--asphalt);
+}
+
+.group.wide {
+  grid-column: span 6;
+}
+
+.group h3 {
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 4px solid var(--c);
+}
+
+.group ul {
+  list-style: none;
+}
+
+.group li {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  font-weight: 600;
+}
+
+.group li::after {
+  content: '';
+  align-self: center;
+  width: 34px;
+  height: 8px;
+  background: var(--c);
+  opacity: 0.35;
+  transform: skewX(-30deg);
+  transition:
+    width 0.25s,
+    opacity 0.25s;
+}
+
+.group li:hover::after {
+  width: 64px;
+  opacity: 1;
+}
+
+/* =========================================================
+   9. Experience and certifications
+   ========================================================= */
+.laps {
+  border-top: 2px solid var(--line);
+  list-style: none;
+}
+
+.laps > li {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 2px solid var(--line);
+}
+
+.when {
+  color: var(--yellow);
+  font: 800 italic 1.2rem var(--display);
+}
+
+.when small {
+  display: block;
+  color: var(--mute);
+  font: 400 0.9rem var(--body);
+}
+
+.trophies {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.trophy {
+  padding: 22px;
+  border: 2px solid var(--line);
+  border-left: 10px solid var(--yellow);
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+a.trophy:hover {
+  border-color: var(--yellow);
+}
+
+.trophy p {
+  color: var(--mute);
+}
+
+/* =========================================================
+   10. Reaction game
+   ========================================================= */
+.game {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding: 32px;
+  background: var(--pit);
+  text-align: center;
+}
+
+.game .lamp {
+  width: clamp(28px, 8vw, 48px);
+}
+
+#result {
+  min-height: 1.3em;
+  font: 900 italic clamp(1.6rem, 4vw, 2.4rem) var(--display);
+}
+
+/* =========================================================
+   11. Contact and footer
+   ========================================================= */
+.radio {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+input[type='text'],
+textarea {
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 12px;
+  border: 2px solid var(--line);
+  background: var(--pit);
+  color: var(--white);
+  font: inherit;
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.contacts {
+  list-style: none;
+}
+
+.contacts li {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 2px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.contacts a {
+  font-weight: 700;
+}
+
+.copy {
+  padding: 4px 14px;
+  border: 1px solid var(--mute);
+  background: none;
+  color: var(--white);
+  font: 600 0.9rem var(--body);
+  cursor: pointer;
+}
+
+.flag {
+  height: 48px;
+  background: repeating-conic-gradient(
+    var(--white) 0 25%,
+    #000 0 50%
+  ) 0 0 / 24px 24px;
+}
+
+footer {
+  padding: 28px 0 110px;
+  color: var(--mute);
+}
+
+/* =========================================================
+   12. Fixed scroll speed HUD
+   ========================================================= */
+#hud {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 15;
+  width: 150px;
+  padding: 10px 14px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #0c0d12;
+  pointer-events: none;
+}
+
+#hud .big {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font: 900 italic 2rem/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+#hud .big span:last-child {
+  color: var(--yellow);
+}
+
+#revs {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 8px;
+}
+
+#revs i {
+  flex: 1;
+  height: 8px;
+  background: var(--line);
+}
+
+#hud small {
+  display: flex;
+  justify-content: space-between;
+  color: var(--mute);
+  font-size: 0.75rem;
+}
+
+/* =========================================================
+   13. Responsive layouts
+   ========================================================= */
+@media (max-width: 860px) {
+  .hero,
+  .driver,
+  .panel,
+  .radio,
+  .trophies {
+    grid-template-columns: 1fr;
+  }
+
+  .group,
+  .group.wide {
+    grid-column: span 12;
+  }
+
+  .laps > li {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+
+  nav {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    height: 58px;
+    justify-content: space-around;
+    border-top: 2px solid var(--line);
+    background: var(--asphalt);
+  }
+
+  nav a {
+    flex: 1;
+    padding: 16px 2px;
+    border-top: 3px solid transparent;
+    border-bottom: 0;
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  header {
+    backdrop-filter: none;
+  }
+
+  #hud {
+    display: none;
+  }
+
+  section {
+    padding: 68px 0;
+  }
+}
+
+/* =========================================================
+   14. Reduced-motion accessibility
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="intro" role="dialog" aria-label="Intro animation">
+  <div class="gantry" id="introLights"></div>
+  <button class="btn" id="skip"><span>Skip intro</span></button>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Prashant Ahirwar, home"><b>12</b> Prashant</a>
+    <nav aria-label="Sections">
+      <a href="#driver">Driver</a>
+      <a href="#garage">Projects</a>
+      <a href="#setup">Skills</a>
+      <a href="#laps">Experience</a>
+      <a href="#radio">Contact</a>
+    </nav>
+  </div>
+  <div id="progress"></div>
+</header>
+
+<main>
+<section id="home">
+  <canvas class="streaks" id="streaks" aria-hidden="true"></canvas>
+  <div class="wrap hero">
+    <div>
+      <h1><span>Prashant</span><span>Ahirwar</span></h1>
+      <p class="role">Full stack web developer, built for frontend UI/UX</p>
+      <p>I build responsive, real-time interfaces with React and Node.js. Based in Indore, India.</p>
+      <div class="row">
+        <a class="btn red" href="#garage"><span>See my projects</span></a>
+        <a class="btn" href="#radio"><span>Contact me</span></a>
+      </div>
+    </div>
+    <div>
+      <svg class="track" viewBox="0 0 500 400" role="group" aria-label="Circuit map. Each sector opens a section.">
+        <path id="circuit" fill="none" stroke="#33364a" stroke-width="30" stroke-linejoin="round" d="M80 320 C40 300 40 240 80 220 L170 180 C210 160 180 120 140 120 C80 120 80 40 150 40 L330 50 C380 55 370 120 330 140 C290 165 320 210 370 200 C440 185 480 230 450 290 C420 350 370 300 320 320 L200 355 C150 368 110 338 80 320Z"/>
+        <g fill="none" stroke-width="8" stroke-linecap="round">
+          <a href="#driver" aria-label="Sector 1: about me"><path class="hit" stroke="#ff1e2d" d="M80 320 C40 300 40 240 80 220 L170 180 C210 160 180 120 140 120 C80 120 80 40 150 40"/><text x="14" y="190">Driver</text></a>
+          <a href="#garage" aria-label="Sector 2: projects"><path class="hit" stroke="#b45cff" d="M150 40 L330 50 C380 55 370 120 330 140 C290 165 320 210 370 200"/><text x="375" y="90">Projects</text></a>
+          <a href="#laps" aria-label="Sector 3: experience"><path class="hit" stroke="#ffd21f" d="M370 200 C440 185 480 230 450 290 C420 350 370 300 320 320 L200 355 C150 368 110 338 80 320"/><text x="290" y="375">Experience</text></a>
+        </g>
+        <path d="M68 300 l26 -16" stroke="#f5f6fa" stroke-width="6" stroke-dasharray="5 4"/>
+        <g id="car">
+          <rect x="-16" y="-9" width="7" height="18" fill="#f5f6fa"/><rect x="11" y="-10" width="5" height="20" fill="#f5f6fa"/>
+          <path d="M-12 -5 H2 L16 -2 V2 L2 5 H-12Z" fill="#27d17c"/><circle r="3" fill="#15161e"/>
+        </g>
+      </svg>
+      <p class="caption">Tap a sector to drive there.</p>
+    </div>
+  </div>
+</section>
+<div class="kerb"></div>
+
+<section id="driver">
+  <div class="wrap driver">
+    <article class="card" id="card">
+      <div class="num" aria-hidden="true">12</div>
+      <h3>Prashant<br>Ahirwar</h3>
+      <dl>
+        <dt>Home circuit</dt><dd>Indore, India</dd>
+        <dt>Speciality</dt><dd>React and UI/UX</dd>
+        <dt>Degree</dt><dd>B.Tech CS, 2026</dd>
+        <dt>GPA</dt><dd>8.2</dd>
+      </dl>
+    </article>
+    <div>
+      <h2>Meet the driver</h2>
+      <p class="lead">I'm a full stack developer who cares most about what the user sees and touches, with solid backend skills behind it. I build component-driven interfaces with consistent Tailwind design systems, and I enjoy real-time apps where speed is part of the experience.</p>
+      <p class="lead">I studied Computer Science at IES IPS Academy (Sep 2022 to Apr 2026), covering data structures and algorithms, OOP in Java, databases, operating systems and full stack web development.</p>
+      <div class="stats">
+        <div><strong data-count="3">3</strong>featured projects</div>
+        <div><strong data-count="2">2</strong>internships</div>
+        <div><strong data-count="2">2</strong>certifications</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="garage">
+  <div class="wrap">
+    <h2>The garage</h2>
+    <p class="lead">Three builds. Pick one, then try its demo.</p>
+    <div class="tabs" role="tablist" aria-label="Projects">
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="true" style="--team:var(--green)">Zync</button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1" style="--team:var(--yellow)">CashCrash</button>
+      <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1" style="--team:var(--purple)">AirSentinel</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" style="--team:var(--green)">
+      <div>
+        <h3>Phone alerts, on your desktop</h3>
+        <p>An Electron desktop client that syncs mobile events to your computer the moment they happen.</p>
+        <ul>
+          <li>Low-latency messaging over Socket.IO WebSockets</li>
+          <li>System tray interface built in React for notifications and quick file transfers</li>
+          <li>Real-time state kept in step across devices</li>
+        </ul>
+        <div class="chips"><span>Electron.js</span><span>React.js</span><span>Socket.IO</span></div>
+        <a class="btn" href="https://github.com/prashant-ahirwar" target="_blank" rel="noopener"><span>View my GitHub</span></a>
+      </div>
+      <div class="screen">
+        <div class="link"><span>Phone</span><div class="wire"><i id="packet"></i></div><span>Desktop</span></div>
+        <div class="toast" id="toast" aria-live="polite">No notifications yet.</div>
+        <button class="btn" id="ping"><span>Send a notification</span></button>
+        <small>A simulation of the idea, not the live app.</small>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" style="--team:var(--yellow)" hidden>
+      <div>
+        <h3>See where the money goes</h3>
+        <p>A neo-brutalist finance dashboard that puts key expenses and budgets up front.</p>
+        <ul>
+          <li>Real-time expense tracking saved in LocalStorage</li>
+          <li>Burn-rate insights and budget alerts</li>
+          <li>Dark mode, charts and smooth animation</li>
+        </ul>
+        <div class="chips"><span>React</span><span>Vite</span><span>Zustand</span><span>Tailwind</span><span>Framer Motion</span><span>Chart.js</span></div>
+        <a class="btn red" href="https://prashant-ahirwar.github.io/CashCrash/" target="_blank" rel="noopener"><span>Open CashCrash</span></a>
+      </div>
+      <div class="screen">
+        <label for="spend">Drag to spend your budget</label>
+        <input type="range" id="spend" min="0" max="120" value="40">
+        <div class="meter"><i id="bar"></i></div>
+        <div class="toast" id="budget" aria-live="polite"></div>
+        <small>A sample of the budget alert idea.</small>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" style="--team:var(--purple)" hidden>
+      <div>
+        <h3>Catch attacks on your WiFi</h3>
+        <p>A desktop security tool that spots man-in-the-middle behaviour such as ARP and DNS spoofing.</p>
+        <ul>
+          <li>Multithreaded packet capture and rule-based detection with Scapy</li>
+          <li>Real-time alerts in a PySide6 interface, packaged with PyInstaller</li>
+          <li>Tested against simulated Bettercap attacks</li>
+        </ul>
+        <div class="chips"><span>Python</span><span>Scapy</span><span>PySide6</span><span>PyInstaller</span></div>
+        <a class="btn" href="https://github.com/prashant-ahirwar" target="_blank" rel="noopener"><span>View my GitHub</span></a>
+      </div>
+      <div class="screen">
+        <ul id="log" aria-live="polite"><li>Monitoring. Network looks normal.</li></ul>
+        <button class="btn" id="attack"><span>Simulate ARP spoof</span></button>
+        <small>A scripted replay. Nothing on your network is scanned.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="wrap">
+    <h2>Car setup</h2>
+    <p class="lead">The parts I tune a build with.</p>
+    <div class="setup">
+      <div class="group wide" style="--c:var(--red)"><h3>Frontend</h3><ul><li>React.js</li><li>Tailwind CSS</li><li>HTML5 and CSS3</li><li>Material UI</li><li>Anime.js</li><li>Electron.js</li></ul></div>
+      <div class="group wide" style="--c:var(--purple)"><h3>Backend</h3><ul><li>Node.js</li><li>Express.js</li><li>REST APIs</li><li>JWT auth</li><li>WebSockets</li><li>Flask</li></ul></div>
+      <div class="group" style="--c:var(--yellow)"><h3>Languages</h3><ul><li>JavaScript</li><li>Java</li><li>Python</li></ul></div>
+      <div class="group" style="--c:var(--green)"><h3>Databases</h3><ul><li>MongoDB</li><li>SQL</li></ul></div>
+      <div class="group" style="--c:var(--white)"><h3>Tools</h3><ul><li>GitHub</li><li>VS Code</li><li>PySide6</li></ul></div>
+    </div>
+  </div>
+</section>
+<div class="kerb"></div>
+
+<section id="laps">
+  <div class="wrap">
+    <h2>Race history</h2>
+    <p class="lead">Internships, newest first, plus certifications.</p>
+    <ol class="laps">
+      <li>
+        <div class="when">Apr to Jun 2025<small>Remote</small></div>
+        <div><h3>Web Development Intern, Brainwave Matrix Solutions</h3>
+        <p>Built responsive, mobile-first pages in HTML, CSS and JavaScript that work across browsers, and added interactive features with JavaScript and jQuery.</p></div>
+      </li>
+      <li>
+        <div class="when">Apr to Oct 2024</div>
+        <div><h3>Intern, Programming World Software Solutions</h3>
+        <p>Developed desktop and web apps with Java EE, including a quiz game, a to-do list and an employee management system.</p></div>
+      </li>
+    </ol>
+    <div class="trophies">
+      <a class="trophy" href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=7FB6CD4E7343F5BEB278EFC7CC600734AD3520C80BE8AEF8F7D7EDFD625E1794" target="_blank" rel="noopener"><h3>OCI Generative AI Professional</h3><p>Oracle, Oct 2025. Verify certificate.</p></a>
+      <a class="trophy" href="https://www.hackerrank.com/certificates/9b4e25d791df" target="_blank" rel="noopener"><h3>JavaScript (Basic)</h3><p>HackerRank, Sep 2025. Verify certificate.</p></a>
+    </div>
+  </div>
+</section>
+
+<section id="react">
+  <div class="wrap">
+    <div class="game">
+      <h2>Beat the lights</h2>
+      <p class="lead" style="margin:0">Press start, wait for all five lights, then hit the button the instant they go out. Space bar works too.</p>
+      <div class="gantry" id="gameLights" aria-hidden="true"></div>
+      <div id="result" role="status">Ready when you are.</div>
+      <button class="btn red" id="go"><span>Start</span></button>
+      <div id="best"></div>
+    </div>
+  </div>
+</section>
+
+<section id="radio">
+  <div class="wrap radio">
+    <div>
+      <h2>Team radio</h2>
+      <p class="lead">I'm looking for frontend and React developer roles, and I'd like to hear from you.</p>
+      <ul class="contacts">
+        <li><a href="mailto:prashantahirwar1203@gmail.com">prashantahirwar1203@gmail.com</a><button class="copy" id="copy">Copy email</button></li>
+        <li><a href="https://www.linkedin.com/in/prashant-ahirwar/" target="_blank" rel="noopener">LinkedIn</a><span>in/prashant-ahirwar</span></li>
+        <li><a href="https://github.com/prashant-ahirwar" target="_blank" rel="noopener">GitHub</a><span>prashant-ahirwar</span></li>
+      </ul>
+    </div>
+    <form id="form">
+      <label for="name">Your name</label><input type="text" id="name" required autocomplete="name">
+      <label for="msg">Message</label><textarea id="msg" required></textarea>
+      <button class="btn red" type="submit"><span>Open in email app</span></button>
+    </form>
+  </div>
+</section>
+</main>
+
+<div class="flag" aria-hidden="true"></div>
+<footer><div class="wrap">Prashant Ahirwar, 2026. Keys 1 to 5 jump between sections.</div></footer>
+
+<div id="hud" aria-hidden="true">
+  <div id="revs"></div>
+  <div class="big"><span id="speed">0</span><span id="gear">N</span></div>
+  <small><span>scroll km/h</span><span>gear</span></small>
+</div>
+
+<script>
+/* =========================================================
+   1. Shared helpers and global state
+   ========================================================= */
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const store = {
+  get(key, session = false) {
+    try {
+      return (session ? sessionStorage : localStorage).getItem(key);
+    } catch {
+      return null;
+    }
+  },
+
+  set(key, value, session = false) {
+    try {
+      (session ? sessionStorage : localStorage).setItem(key, value);
+    } catch {
+      // Storage may be unavailable in private or restricted browser modes.
+    }
+  }
+};
+
+/* =========================================================
+   2. Start-light components
+   ========================================================= */
+function buildLights(container) {
+  container.innerHTML = '<div class="pod"><div class="lamp"></div><div class="lamp"></div></div>'.repeat(5);
+  return [...container.children];
+}
+
+function light(pod, isOn) {
+  [...pod.children].forEach((lamp) => {
+    lamp.classList.toggle('lit', isOn);
+  });
+}
+
+/* =========================================================
+   3. Opening intro sequence
+   ========================================================= */
+(() => {
+  const intro = $('#intro');
+
+  // Show the intro only once per tab and never before a linked section.
+  if (calm || store.get('seen', true) || location.hash) {
+    return;
+  }
+
+  const pods = buildLights($('#introLights'));
+  const timers = [];
+
+  intro.classList.add('on');
+
+  function endIntro() {
+    timers.forEach(clearTimeout);
+    intro.classList.add('out');
+    store.set('seen', '1', true);
+
+    setTimeout(() => {
+      intro.classList.remove('on');
+    }, 400);
+  }
+
+  // Light each pod from left to right.
+  pods.forEach((pod, index) => {
+    timers.push(setTimeout(() => light(pod, true), 250 + index * 320));
+  });
+
+  // Turn the lights off, then remove the intro overlay.
+  timers.push(
+    setTimeout(() => pods.forEach((pod) => light(pod, false)), 2200),
+    setTimeout(endIntro, 2450)
+  );
+
+  $('#skip').onclick = endIntro;
+})();
+
+/* =========================================================
+   4. Circuit car position
+   ========================================================= */
+const path = $('#circuit');
+const car = $('#car');
+const circuitLength = path.getTotalLength();
+
+function placeCar(distance) {
+  const current = path.getPointAtLength(distance % circuitLength);
+  const next = path.getPointAtLength((distance + 2) % circuitLength);
+  const angle = Math.atan2(next.y - current.y, next.x - current.x) * 180 / Math.PI;
+
+  car.setAttribute(
+    'transform',
+    `translate(${current.x} ${current.y}) rotate(${angle})`
+  );
+}
+
+/* =========================================================
+   5. Canvas streaks, speed HUD, and scroll progress
+   ========================================================= */
+const canvas = $('#streaks');
+const context = canvas.getContext('2d');
+let streaks = [];
+
+function resizeCanvas() {
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+
+  streaks = Array.from({ length: 40 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    length: 40 + Math.random() * 160,
+    speed: 2 + Math.random() * 6
+  }));
+}
+
+resizeCanvas();
+addEventListener('resize', resizeCanvas);
+
+$('#revs').innerHTML = '<i></i>'.repeat(12);
+const revBars = $$('#revs i');
+
+let previousScrollY = scrollY;
+let speed = 0;
+let circuitDistance = 0;
+let previousFrameTime = performance.now();
+
+function animate(now) {
+  const frameScale = Math.min(now - previousFrameTime, 50) / 16.7;
+  previousFrameTime = now;
+
+  const scrollDelta = Math.abs(scrollY - previousScrollY);
+  previousScrollY = scrollY;
+
+  // Smooth the scrolling velocity for the F1-style speedometer.
+  speed += (Math.min(scrollDelta * 5, 340) - speed) * 0.1;
+
+  const roundedSpeed = Math.round(speed);
+  const activeRevCount = roundedSpeed / 340 * 12;
+
+  $('#speed').textContent = roundedSpeed;
+  $('#gear').textContent = roundedSpeed < 3
+    ? 'N'
+    : Math.min(8, 1 + Math.floor(roundedSpeed / 42));
+
+  revBars.forEach((bar, index) => {
+    if (index >= activeRevCount) {
+      bar.style.background = '';
+      return;
+    }
+
+    if (index < 6) {
+      bar.style.background = 'var(--green)';
+    } else if (index < 9) {
+      bar.style.background = 'var(--red)';
+    } else {
+      bar.style.background = 'var(--purple)';
+    }
+  });
+
+  // Skip canvas and car animation when reduced motion is requested.
+  if (!calm) {
+    circuitDistance += (1.6 + speed / 60) * frameScale;
+    placeCar(circuitDistance);
+
+    if (scrollY < canvas.height) {
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.strokeStyle = '#33364a';
+      context.lineWidth = 2;
+
+      streaks.forEach((streak) => {
+        streak.x -= (streak.speed + speed / 15) * frameScale;
+
+        if (streak.x < -streak.length) {
+          streak.x = canvas.width;
+        }
+
+        context.beginPath();
+        context.moveTo(streak.x, streak.y);
+        context.lineTo(streak.x + streak.length, streak.y);
+        context.stroke();
+      });
+    }
+  }
+
+  requestAnimationFrame(animate);
+}
+
+placeCar(0);
+requestAnimationFrame(animate);
+
+/* =========================================================
+   6. Active navigation and scroll progress
+   ========================================================= */
+const navigationLinks = $$('nav a');
+
+function updateScrollNavigation() {
+  const pageScrollRange = document.documentElement.scrollHeight - innerHeight;
+  const progress = pageScrollRange
+    ? scrollY / pageScrollRange * 100
+    : 0;
+
+  $('#progress').style.width = `${progress}%`;
+
+  let currentSection = '';
+
+  navigationLinks.forEach((link) => {
+    const section = $(link.hash);
+
+    if (section && section.getBoundingClientRect().top < innerHeight * 0.4) {
+      currentSection = link.hash;
+    }
+  });
+
+  navigationLinks.forEach((link) => {
+    link.setAttribute(
+      'aria-current',
+      link.hash === currentSection ? 'true' : 'false'
+    );
+  });
+}
+
+addEventListener('scroll', updateScrollNavigation, { passive: true });
+updateScrollNavigation();
+
+/* =========================================================
+   7. Driver card 3D tilt
+   ========================================================= */
+const driverCard = $('#card');
+
+if (!calm && matchMedia('(hover:hover)').matches) {
+  driverCard.onpointermove = (event) => {
+    const bounds = driverCard.getBoundingClientRect();
+    const rotateY = ((event.clientX - bounds.left) / bounds.width - 0.5) * 12;
+    const rotateX = (0.5 - (event.clientY - bounds.top) / bounds.height) * 12;
+
+    driverCard.style.transform = `perspective(800px) rotateY(${rotateY}deg) rotateX(${rotateX}deg)`;
+  };
+
+  driverCard.onpointerleave = () => {
+    driverCard.style.transform = '';
+  };
+}
+
+/* =========================================================
+   8. Project tabs
+   ========================================================= */
+const projectTabs = $$('[role="tab"]');
+
+function selectProjectTab(selectedTab) {
+  projectTabs.forEach((tab) => {
+    const isSelected = tab === selectedTab;
+
+    tab.setAttribute('aria-selected', isSelected);
+    tab.tabIndex = isSelected ? 0 : -1;
+
+    const panel = $('#' + tab.getAttribute('aria-controls'));
+    panel.hidden = !isSelected;
+  });
+}
+
+projectTabs.forEach((tab, index) => {
+  tab.onclick = () => selectProjectTab(tab);
+
+  tab.onkeydown = (event) => {
+    const direction = {
+      ArrowRight: 1,
+      ArrowLeft: -1
+    }[event.key];
+
+    if (!direction) {
+      return;
+    }
+
+    const nextIndex = (index + direction + projectTabs.length) % projectTabs.length;
+    const nextTab = projectTabs[nextIndex];
+
+    selectProjectTab(nextTab);
+    nextTab.focus();
+  };
+});
+
+/* =========================================================
+   9. Zync notification demo
+   ========================================================= */
+const notificationMessages = [
+  'New message: "Are you joining the call?"',
+  'File received: design.pdf',
+  'Reminder: standup in 5 minutes',
+  'Incoming call from a teammate'
+];
+
+let notificationIndex = 0;
+let notificationBusy = false;
+
+$('#ping').onclick = () => {
+  if (notificationBusy) {
+    return;
+  }
+
+  notificationBusy = true;
+
+  const packet = $('#packet');
+  packet.classList.remove('go');
+  void packet.offsetWidth;
+  packet.classList.add('go');
+
+  setTimeout(() => {
+    $('#toast').textContent = notificationMessages[notificationIndex];
+    notificationIndex = (notificationIndex + 1) % notificationMessages.length;
+    notificationBusy = false;
+  }, calm ? 0 : 700);
+};
+
+/* =========================================================
+   10. CashCrash budget demo
+   ========================================================= */
+function updateBudget() {
+  const spent = +$('#spend').value;
+  let color = 'var(--green)';
+
+  if (spent > 100) {
+    color = 'var(--red)';
+  } else if (spent > 75) {
+    color = 'var(--yellow)';
+  }
+
+  $('#bar').style.cssText = `
+    width: ${Math.min(spent, 100)}%;
+    background: ${color};
+  `;
+
+  let message = 'On track.';
+
+  if (spent > 100) {
+    message = 'Over budget. Time to stop spending.';
+  } else if (spent > 75) {
+    message = 'Heads up, you are close to your limit.';
+  }
+
+  $('#budget').textContent = `${spent}% used. ${message}`;
+}
+
+$('#spend').oninput = updateBudget;
+updateBudget();
+
+/* =========================================================
+   11. AirSentinel alert simulation
+   ========================================================= */
+$('#attack').onclick = (event) => {
+  const button = event.currentTarget;
+  const log = $('#log');
+
+  button.disabled = true;
+  log.innerHTML = '';
+
+  const steps = [
+    'Unexpected ARP reply received',
+    'Gateway IP now claims a new MAC address',
+    'ALERT: possible ARP spoofing detected'
+  ];
+
+  steps.forEach((message, index) => {
+    setTimeout(() => {
+      const logItem = document.createElement('li');
+
+      logItem.textContent = message;
+
+      if (index === 2) {
+        logItem.style.color = 'var(--red)';
+        logItem.style.fontWeight = '700';
+        button.disabled = false;
+      }
+
+      log.append(logItem);
+    }, (index + 1) * (calm ? 50 : 600));
+  });
+};
+
+/* =========================================================
+   12. Reaction-time game
+   ========================================================= */
+const reactionPods = buildLights($('#gameLights'));
+const reactionButton = $('#go');
+const reactionResult = $('#result');
+
+let reactionState = 'idle';
+let lightOutTime = 0;
+let reactionTimers = [];
+let personalBest = +store.get('best') || 0;
+let handledPointerPress = false;
+
+function showPersonalBest() {
+  $('#best').textContent = personalBest
+    ? `Your best: ${personalBest} ms`
+    : '';
+}
+
+showPersonalBest();
+
+function finishReaction(text) {
+  reactionTimers.forEach(clearTimeout);
+  reactionState = 'idle';
+
+  reactionPods.forEach((pod) => light(pod, false));
+
+  reactionResult.textContent = text;
+  reactionButton.firstChild.textContent = 'Try again';
+}
+
+function pressReactionButton() {
+  if (reactionState === 'idle') {
+    reactionState = 'arming';
+    reactionResult.textContent = 'Wait for it…';
+    reactionButton.firstChild.textContent = 'Go!';
+    reactionTimers = [];
+
+    reactionPods.forEach((pod, index) => {
+      reactionTimers.push(
+        setTimeout(() => light(pod, true), 500 + index * 600)
+      );
+    });
+
+    reactionTimers.push(
+      setTimeout(() => {
+        reactionPods.forEach((pod) => light(pod, false));
+        reactionState = 'live';
+        lightOutTime = performance.now();
+      }, 3500 + Math.random() * 2000)
+    );
+
+    return;
+  }
+
+  if (reactionState === 'arming') {
+    finishReaction('Jump start! Wait for lights out.');
+    return;
+  }
+
+  const reactionTime = Math.round(performance.now() - lightOutTime);
+
+  if (!personalBest || reactionTime < personalBest) {
+    personalBest = reactionTime;
+    store.set('best', reactionTime);
+    showPersonalBest();
+  }
+
+  finishReaction(`${reactionTime} ms`);
+}
+
+// Pointer-down timing avoids counting the physical button release.
+reactionButton.addEventListener('pointerdown', (event) => {
+  if (event.button !== 0) {
+    return;
+  }
+
+  handledPointerPress = true;
+  pressReactionButton();
+});
+
+reactionButton.addEventListener('click', (event) => {
+  if (event.detail === 0 && !handledPointerPress) {
+    pressReactionButton();
+  }
+
+  handledPointerPress = false;
+});
+
+reactionButton.addEventListener('keydown', (event) => {
+  if (event.key === ' ' || event.key === 'Enter') {
+    event.preventDefault();
+
+    if (!event.repeat) {
+      pressReactionButton();
+    }
+  }
+});
+
+reactionButton.addEventListener('keyup', (event) => {
+  if (event.key === ' ') {
+    event.preventDefault();
+  }
+});
+
+/* =========================================================
+   13. Global keyboard shortcuts
+   ========================================================= */
+addEventListener('keydown', (event) => {
+  if (event.target.closest('input,textarea,button,a')) {
+    return;
+  }
+
+  if (event.code === 'Space' && reactionState !== 'idle') {
+    event.preventDefault();
+
+    if (!event.repeat) {
+      pressReactionButton();
+    }
+  }
+
+  const sectionIndex = '12345'.indexOf(event.key);
+
+  if (
+    sectionIndex > -1 &&
+    !event.ctrlKey &&
+    !event.metaKey &&
+    !event.altKey
+  ) {
+    navigationLinks[sectionIndex].click();
+  }
+});
+
+/* =========================================================
+   14. Contact tools
+   ========================================================= */
+$('#copy').onclick = async (event) => {
+  const button = event.currentTarget;
+
+  try {
+    await navigator.clipboard.writeText('prashantahirwar1203@gmail.com');
+    button.textContent = 'Email copied';
+  } catch {
+    button.textContent = 'Select and copy it';
+  }
+
+  setTimeout(() => {
+    button.textContent = 'Copy email';
+  }, 2000);
+};
+
+$('#form').onsubmit = (event) => {
+  event.preventDefault();
+
+  const name = $('#name').value;
+  const message = $('#msg').value;
+
+  location.href = `mailto:prashantahirwar1203@gmail.com?subject=${encodeURIComponent(`Portfolio message from ${name}`)}&body=${encodeURIComponent(message)}`;
+};
+</script>
+</body>
+</html>
